@@ -1,0 +1,48 @@
+matricules = []  # matricules déjà utilisés
+resume = ""
+
+choix = ""
+while choix != "7":
+    print("=" * 40)
+    print("        GESTION DES ETUDIANTS")
+    print("=" * 40)
+    print("1. Ajouter un étudiant")
+    print("2. Afficher les étudiants")
+    print("3. Rechercher un étudiant")
+    print("4. Enregistrer les notes")
+    print("5. Afficher le bulletin d'un étudiant")
+    print("6. Afficher les statistiques")
+    print("7. Quitter")
+    print("=" * 40)
+    choix = input("Votre choix : ")
+
+    if choix == "1":
+        matricule = input("Matricule : ").strip().upper()
+        nom = input("Nom : ").strip().upper()
+        prenom = input("Prénom : ").strip().title()
+        age_saisi = input("Age : ").strip()
+        filiere = input("Filière : ").strip()
+
+        if matricule == "" or nom == "" or prenom == "" or filiere == "":
+            print("Erreur : tous les champs sont obligatoires.")
+        elif not age_saisi.isdecimal():
+            print("Erreur : l'âge doit être un nombre entier.")
+        elif int(age_saisi) < 16:
+            print("Erreur : l'étudiant doit avoir au moins 16 ans.")
+        elif matricule in matricules:
+            print("Erreur : ce matricule existe déjà.")
+        else:
+            age = int(age_saisi)  # conversion str -> int
+            matricules.append(matricule)
+            resume = f"{matricule} | {prenom} {nom} | {age} ans | {filiere}"
+            print("Étudiant enregistré avec succès.")
+            print(resume)
+
+    elif choix in ("2", "3", "4", "5", "6"):
+        print("Fonctionnalité bientôt disponible.")
+
+    elif choix == "7":
+        print("Au revoir !")
+
+    else:
+        print("Choix invalide.")
