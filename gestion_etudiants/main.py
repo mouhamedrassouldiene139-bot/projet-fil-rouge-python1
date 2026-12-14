@@ -54,7 +54,58 @@ while choix != "7":
             print("Étudiant enregistré avec succès.")
             print(f"{matricule} | {prenom} {nom} | {age} ans | {filiere}")
 
-    elif choix in ("2", "3", "4", "5", "6"):
+    elif choix == "2":
+        if len(etudiants) == 0:
+            print("Aucun étudiant enregistré.")
+        else:
+            for i in range(len(etudiants)):
+                e = etudiants[i]
+                print(f"[{i}] {e['matricule']} | {e['prenom']} {e['nom']} | {e['age']} ans | {e['filiere']}")
+        print("Nombre total d'étudiants :", len(etudiants))
+
+    elif choix == "3":
+        print("a. Par matricule")
+        print("b. Par indice")
+        print("c. Vérifier l'appartenance à la liste")
+        print("d. Trier les étudiants")
+        option = input("Votre option : ").strip().lower()
+
+        if option == "a" or option == "c":
+            matricule = input("Matricule : ").strip().upper()
+            trouve = {}
+            for e in etudiants:
+                if e["matricule"] == matricule:
+                    trouve = e
+            if option == "a":
+                if trouve:
+                    print(trouve)
+                else:
+                    print("Étudiant introuvable.")
+            else:
+                if trouve in etudiants:
+                    print("Cet étudiant appartient à la liste.")
+                else:
+                    print("Cet étudiant n'appartient pas à la liste.")
+
+        elif option == "b":
+            saisie = input("Indice : ").strip()
+            if saisie.isdecimal() and int(saisie) < len(etudiants):
+                print(etudiants[int(saisie)])
+            else:
+                print("Indice invalide.")
+
+        elif option == "d":
+            critere = input("Critère (matricule, nom, prenom, age, filiere) : ").strip().lower()
+            if critere in ("matricule", "nom", "prenom", "age", "filiere"):
+                etudiants.sort(key=lambda e: e[critere])
+                for e in etudiants:
+                    print(f"{e['matricule']} | {e['prenom']} {e['nom']} | {e['age']} ans | {e['filiere']}")
+            else:
+                print("Critère invalide.")
+        else:
+            print("Option invalide.")
+
+    elif choix in ("4", "5", "6"):
         print("Fonctionnalité bientôt disponible.")
 
     elif choix == "7":
