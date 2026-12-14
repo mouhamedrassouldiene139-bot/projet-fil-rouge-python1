@@ -38,6 +38,8 @@ while choix != "7":
             print("Erreur : l'étudiant doit avoir au moins 16 ans.")
         elif etudiant != {} and etudiant["matricule"] == matricule:
             print("Erreur : ce matricule existe déjà.")
+        elif filiere not in FILIERES:
+            print("Erreur : filière inconnue. Choix possibles :", FILIERES)
         else:
             age = int(age_saisi)  # conversion str -> int
             etudiant = {"matricule": matricule, "nom": nom, "prenom": prenom,
