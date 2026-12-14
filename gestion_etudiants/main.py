@@ -90,11 +90,14 @@ def menu_recherche(etudiants):
 
 MATIERES = ("Python", "Mathématiques", "Anglais")
 
+# Question 16 : fonction lambda pour la moyenne de trois notes
+moyenne_trois_notes = lambda a, b, c: (a + b + c) / 3
+print("Test lambda :", moyenne_trois_notes(15, 12, 16))
 
 
 def calculer_moyenne(etudiant):
     n = etudiant["notes"]
-    return (n["Python"] + n["Mathématiques"] + n["Anglais"]) / 3
+    return moyenne_trois_notes(n["Python"], n["Mathématiques"], n["Anglais"])
 
 
 def saisir_note(matiere):
