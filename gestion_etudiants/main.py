@@ -1,6 +1,11 @@
 # Tuple des filières existantes
 FILIERES = ("GELO", "SRT", "DevWeb")
 
+print("Filières disponibles :")
+for f in FILIERES:
+    print("-", f)
+print("Nombre de filières :", len(FILIERES))
+
 etudiant = {}  # dictionnaire de l'étudiant enregistré
 
 choix = ""
