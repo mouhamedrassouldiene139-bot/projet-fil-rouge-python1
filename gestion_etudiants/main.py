@@ -105,7 +105,28 @@ while choix != "7":
         else:
             print("Option invalide.")
 
-    elif choix in ("4", "5", "6"):
+    elif choix == "4":
+        matricule = input("Matricule : ").strip().upper()
+        trouve = {}
+        for e in etudiants:
+            if e["matricule"] == matricule:
+                trouve = e
+        if not trouve:
+            print("Étudiant introuvable.")
+        else:
+            notes = {}
+            for matiere in ("Python", "Mathématiques", "Anglais"):
+                while True:
+                    saisie = input(f"Note de {matiere} : ").strip().replace(",", ".")
+                    if saisie.replace(".", "", 1).isdecimal() and float(saisie) <= 20:
+                        notes[matiere] = float(saisie)
+                        break
+                    print("Erreur : la note doit être comprise entre 0 et 20.")
+            trouve["notes"] = notes
+            moyenne = sum(notes.values()) / len(notes)
+            print(f"Notes enregistrées. Moyenne : {moyenne:.2f}")
+
+    elif choix in ("5", "6"):
         print("Fonctionnalité bientôt disponible.")
 
     elif choix == "7":
