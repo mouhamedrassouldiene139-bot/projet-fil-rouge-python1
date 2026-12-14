@@ -155,8 +155,33 @@ while choix != "7":
             print("Décision :", "ADMIS" if moyenne >= 10 else "AJOURNÉ")
             print("=" * 34)
 
-    elif choix in ("6",):
-        print("Fonctionnalité bientôt disponible.")
+    elif choix == "6":
+        moyennes = []
+        admis = 0
+        excellents = []
+        for e in etudiants:
+            if "notes" in e:
+                moyenne = sum(e["notes"].values()) / len(e["notes"])
+                moyennes.append(moyenne)
+                if moyenne >= 10:
+                    admis += 1
+                if moyenne >= 15:
+                    excellents.append(f"- {e['prenom']} {e['nom']} : {moyenne:.2f}")
+        print("=" * 34)
+        print("     STATISTIQUES DE LA CLASSE")
+        print("=" * 34)
+        print("Nombre d'étudiants :", len(etudiants))
+        print("Étudiants évalués  :", len(moyennes))
+        print("Étudiants admis    :", admis)
+        print("Étudiants ajournés :", len(moyennes) - admis)
+        if moyennes:
+            print(f"Moyenne de la classe : {sum(moyennes) / len(moyennes):.2f}")
+            print(f"Meilleure moyenne    : {max(moyennes):.2f}")
+            print(f"Plus faible moyenne  : {min(moyennes):.2f}")
+            print("Étudiants ayant une moyenne >= 15 :")
+            for ligne in excellents:
+                print(ligne)
+        print("=" * 34)
 
     elif choix == "7":
         print("Au revoir !")
