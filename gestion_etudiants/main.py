@@ -6,7 +6,8 @@ for f in FILIERES:
     print("-", f)
 print("Nombre de filières :", len(FILIERES))
 
-etudiant = {}  # dictionnaire de l'étudiant enregistré
+# Liste des étudiants (chaque étudiant est un dictionnaire)
+etudiants = []
 
 choix = ""
 while choix != "7":
@@ -30,13 +31,18 @@ while choix != "7":
         age_saisi = input("Age : ").strip()
         filiere = input("Filière : ").strip()
 
+        existe = False
+        for e in etudiants:
+            if e["matricule"] == matricule:
+                existe = True
+
         if matricule == "" or nom == "" or prenom == "" or filiere == "":
             print("Erreur : tous les champs sont obligatoires.")
         elif not age_saisi.isdecimal():
             print("Erreur : l'âge doit être un nombre entier.")
         elif int(age_saisi) < 16:
             print("Erreur : l'étudiant doit avoir au moins 16 ans.")
-        elif etudiant != {} and etudiant["matricule"] == matricule:
+        elif existe:
             print("Erreur : ce matricule existe déjà.")
         elif filiere not in FILIERES:
             print("Erreur : filière inconnue. Choix possibles :", FILIERES)
@@ -44,8 +50,9 @@ while choix != "7":
             age = int(age_saisi)  # conversion str -> int
             etudiant = {"matricule": matricule, "nom": nom, "prenom": prenom,
                         "age": age, "filiere": filiere}
+            etudiants.append(etudiant)
             print("Étudiant enregistré avec succès.")
-            print(f"{etudiant['matricule']} | {etudiant['prenom']} {etudiant['nom']} | {etudiant['age']} ans | {etudiant['filiere']}")
+            print(f"{matricule} | {prenom} {nom} | {age} ans | {filiere}")
 
     elif choix in ("2", "3", "4", "5", "6"):
         print("Fonctionnalité bientôt disponible.")
