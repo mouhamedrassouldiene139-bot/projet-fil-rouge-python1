@@ -1,5 +1,4 @@
-matricules = []  # matricules déjà utilisés
-resume = ""
+etudiant = {}  # dictionnaire de l'étudiant enregistré
 
 choix = ""
 while choix != "7":
@@ -29,14 +28,14 @@ while choix != "7":
             print("Erreur : l'âge doit être un nombre entier.")
         elif int(age_saisi) < 16:
             print("Erreur : l'étudiant doit avoir au moins 16 ans.")
-        elif matricule in matricules:
+        elif etudiant != {} and etudiant["matricule"] == matricule:
             print("Erreur : ce matricule existe déjà.")
         else:
             age = int(age_saisi)  # conversion str -> int
-            matricules.append(matricule)
-            resume = f"{matricule} | {prenom} {nom} | {age} ans | {filiere}"
+            etudiant = {"matricule": matricule, "nom": nom, "prenom": prenom,
+                        "age": age, "filiere": filiere}
             print("Étudiant enregistré avec succès.")
-            print(resume)
+            print(f"{etudiant['matricule']} | {etudiant['prenom']} {etudiant['nom']} | {etudiant['age']} ans | {etudiant['filiere']}")
 
     elif choix in ("2", "3", "4", "5", "6"):
         print("Fonctionnalité bientôt disponible.")
