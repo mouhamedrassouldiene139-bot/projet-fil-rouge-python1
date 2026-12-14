@@ -126,7 +126,36 @@ while choix != "7":
             moyenne = sum(notes.values()) / len(notes)
             print(f"Notes enregistrées. Moyenne : {moyenne:.2f}")
 
-    elif choix in ("5", "6"):
+    elif choix == "5":
+        matricule = input("Matricule : ").strip().upper()
+        trouve = {}
+        for e in etudiants:
+            if e["matricule"] == matricule:
+                trouve = e
+        if not trouve:
+            print("Étudiant introuvable.")
+        elif "notes" not in trouve:
+            print("Aucune note enregistrée pour cet étudiant.")
+        else:
+            moyenne = sum(trouve["notes"].values()) / len(trouve["notes"])
+            print("=" * 34)
+            print("        BULLETIN DE NOTES")
+            print("=" * 34)
+            print("Matricule :", trouve["matricule"])
+            print("Nom       :", trouve["nom"])
+            print("Prénom    :", trouve["prenom"])
+            print()
+            print(f"{'Matières':<24}Notes")
+            print("-" * 34)
+            for matiere, note in trouve["notes"].items():
+                print(f"{matiere:<24}{note:g}")
+            print("-" * 34)
+            print(f"{'Moyenne générale':<24}{moyenne:.2f}")
+            print()
+            print("Décision :", "ADMIS" if moyenne >= 10 else "AJOURNÉ")
+            print("=" * 34)
+
+    elif choix in ("6",):
         print("Fonctionnalité bientôt disponible.")
 
     elif choix == "7":
