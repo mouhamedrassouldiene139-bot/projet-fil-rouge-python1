@@ -1,3 +1,6 @@
+# Tuple des filières existantes
+FILIERES = ("GELO", "SRT", "DevWeb")
+
 etudiant = {}  # dictionnaire de l'étudiant enregistré
 
 choix = ""
